@@ -1,0 +1,42 @@
+# ===== 环境与密钥（不要提交）=====
+.env
+*.local
+*.pem
+*.key
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ===== Node =====
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+
+# ===== 运行产物 =====
+# 模型产物由 scripts/train_and_publish 生成，不入库
+var/models/
+backend/var/
+var/shots/
+*.log
+.api.log
+.web.log
+.pull.log
+
+# ===== 工具元数据（AI 协作记忆，不属于项目交付物）=====
+PROJECT_MEMORY.md
+
+# ===== 系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
