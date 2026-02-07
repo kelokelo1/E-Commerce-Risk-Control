@@ -1,0 +1,36 @@
+groups:
+  - name: risk-control-availability
+    rules:
+      - alert: RiskApiDown
+        expr: up{job="risk-control-api"} == 0
+        for: 30s
+        labels: { severity: critical }
+        annotations:
+          summary: "风控决策 API 不可达"
+          description: "risk-control-api 已连续 30s 无法抓取指标。"
+      - alert: RiskDecisionErrorRateHigh
+        expr: |
+          sum(rate(risk_event_requests_total{outcome="error"}[2m]))
+          / clamp_min(sum(rate(risk_event_requests_total[2m])), 0.001) > 0.01
+        for: 2m
+        labels: { severity: warning }
+        annotations:
+          summary: "风控事件错误率超过 1%"
+      - alert: RiskDecisionLatencyHigh
+        expr: histogram_quantile(0.95, sum(rate(risk_decision_duration_seconds_bucket[2m])) by (le)) > 0.3
+        for: 2m
+        labels: { severity: warning }
+        annotations:
+          summary: "风控决策 p95 延迟超过 300ms"
+      - alert: RiskCaseBacklogHigh
+        expr: risk_cases_pending > 200
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "待审风控案件积压超过 200"
+      - alert: RiskKafkaConsumerLagHigh
+        expr: risk_kafka_consumer_lag > 5000
+        for: 3m
+        labels: { severity: warning }
+        annotations:
+          summary: "风控异步消费者积压超过 5000"
