@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: #f0f2f5;
+}
+.page-title { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+.page-desc { color: #8c8c8c; font-size: 12px; margin-bottom: 16px; }
+.mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 12px; }
+.scroll-list { max-height: 420px; overflow-y: auto; }
+.decision-Pass { color: #52c41a; font-weight: 600; }
+.decision-Challenge { color: #faad14; font-weight: 600; }
+.decision-Review { color: #1677ff; font-weight: 600; }
+.decision-Reject { color: #ff4d4f; font-weight: 600; }
+.risk-low { color: #52c41a; }
+.risk-medium { color: #faad14; }
+.risk-high { color: #ff4d4f; }
+.kv-grid { display: grid; grid-template-columns: 160px 1fr; gap: 6px 12px; font-size: 13px; }
+.kv-grid .k { color: #8c8c8c; }
+.graph-canvas { width: 100%; height: 460px; }
